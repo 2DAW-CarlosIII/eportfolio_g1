@@ -11,7 +11,7 @@ Route::controller(ModuloFormativoController::class)->prefix('modulos-formativos'
 
     Route::get('edit/{id}', 'edit')->name('edit')->whereNumber('id');
 
-    Route::post('store', 'store')->name('store');
+    Route::post('/', 'store')->name('store');
 
-    Route::put('update/{id}', 'update')->name('update')->whereNumber('id');
+    Route::put('edit/{id}', 'update')->name('update')->whereNumber('id');
 });
