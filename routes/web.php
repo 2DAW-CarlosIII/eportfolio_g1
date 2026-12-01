@@ -1,13 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\CabeceraCentro;
 
 require __DIR__ . '/evidencias.php';
 
 Route::get('/', App\Http\Controllers\HomeController::class)->name('home');
 
 
-Route::get('perfil/{id?}', App\Http\Controllers\PerfilController::class)->whereNumber('id')->name('perfil');
+Route::get('perfil/{id?}', App\Http\Controllers\PerfilController::class)->whereNumber('id')->name('perfil')->middleware(CabeceraCentro::class);
 
 Route::get('/acerca', function () {
     return [
