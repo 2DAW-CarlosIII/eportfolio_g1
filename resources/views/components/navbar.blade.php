@@ -29,10 +29,28 @@
             'text-gray-600 hover:text-gray-900' => ! request()->routeIs('perfil'),
         ])>Mi perfil</a>
         
-        <a class="flex items-center bg-gray-300 gap-2 p-2 px-6 text-black rounded-full hover:text-white hover:bg-gray-600"
-                        href="signin.html">
-            <i class="bi bi-box-arrow-in-right"></i>
-            <span>Sign in</span>
-        </a>
+        <div class="flex items-center gap-4 ml-auto">
+            @auth
+                <span class="font-semibold text-gray-700">{{ auth()->user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="flex items-center bg-gray-300 gap-2 p-2 px-5 text-black rounded-full hover:text-white hover:bg-gray-600 transition">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Salir</span>
+                    </button>
+                </form>
+            @endauth
+
+            @guest
+                <a class="flex items-center bg-gray-300 gap-2 p-2 px-5 text-black rounded-full hover:text-white hover:bg-gray-600 transition"
+                   href="{{ route('login') }}">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span>Entrar</span>
+                </a>
+                <a href="{{ route('register') }}" class="text-gray-600 hover:text-gray-900 font-semibold">
+                    Registrarse
+                </a>
+            @endguest
+        </div>
     </div>
 </nav>
