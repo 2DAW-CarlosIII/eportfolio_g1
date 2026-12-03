@@ -15,12 +15,13 @@
             Más información
             </a>
         @endif
-        
+        @auth
         @if (!request()->routeIs('familias-profesionales.edit'))
             <a href="{{ route('familias-profesionales.edit', $id) }}" class="rounded-md bg-yellow-700 px-3 py-2 text-sm font-medium text-white hover:bg-yellow-800">
             Editar
             </a>
         @endif
+        @endauth
         @if (!request()->routeIs('familias-profesionales.index'))
             <a href="{{ route('familias-profesionales.index', $id) }}" class="rounded-md bg-gray-700 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800">
                 Volver al listado
