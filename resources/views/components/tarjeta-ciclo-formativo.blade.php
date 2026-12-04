@@ -22,13 +22,14 @@
                 Más información
             </a>
         @endif
-
-        @if (!request()->routeIs('ciclos-formativos.edit'))
-            <a href="{{ route('ciclos-formativos.edit', $id) }}"
-                 class="rounded-md bg-yellow-700 px-3 py-2 text-sm font-medium text-white hover:bg-yellow-800">
-                Editar
-            </a>
-        @endif
+        @auth
+            @if (!request()->routeIs('ciclos-formativos.edit'))
+                <a href="{{ route('ciclos-formativos.edit', $id) }}"
+                    class="rounded-md bg-yellow-700 px-3 py-2 text-sm font-medium text-white hover:bg-yellow-800">
+                    Editar
+                </a>
+            @endif
+        @endauth
 
         @if (!request()->routeIs('ciclos-formativos.index'))
             <a href="{{ route('ciclos-formativos.index') }}"
