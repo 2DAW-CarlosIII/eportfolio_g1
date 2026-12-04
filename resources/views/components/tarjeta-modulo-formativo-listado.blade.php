@@ -10,11 +10,13 @@
                 </a>
             @endif
             
+            @auth
             @if (!request()->routeIs('modulos-formativos.edit'))
                 <a href="{{ route('modulos-formativos.edit', $id) }}" class="rounded-md bg-yellow-700 px-3 py-2 text-sm font-medium text-white hover:bg-yellow-800">
                 Editar
                 </a>
             @endif
+            @endauth
             @if (!request()->routeIs('modulos-formativos.index'))
                 <a href="{{ route('modulos-formativos.index', $id) }}" class="rounded-md bg-gray-700 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800">
                     Volver al listado
