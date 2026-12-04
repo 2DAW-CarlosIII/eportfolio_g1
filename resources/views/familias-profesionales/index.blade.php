@@ -1,5 +1,6 @@
 @props(['familiasProfesionales'])
 <x-layout :titulo="'Familias profesionales'">
+    @auth
     <div class="mt-auto flex justify-end items-center  pt-5 mb-4">
 
         
@@ -8,6 +9,7 @@
         </a>
         
     </div>
+    @endauth
     <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         @forelse ($familiasProfesionales as $id => $familiaProfesional)
             <x-tarjeta-familiasProfesionales :familiasProfesionales="$familiasProfesionales" :id="$id" />
