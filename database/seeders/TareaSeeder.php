@@ -33,6 +33,7 @@ class TareaSeeder extends Seeder
     
     public function run(): void
     {
+        Tarea::truncate();
         foreach ($this->tareas as $tarea) {
             Tarea::create($tarea);
         }

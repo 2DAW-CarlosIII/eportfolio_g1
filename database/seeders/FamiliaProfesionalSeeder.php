@@ -146,6 +146,7 @@ class FamiliaProfesionalSeeder extends Seeder
 
     public function run(): void
     {
+        FamiliaProfesional::truncate();
         foreach ($this->familiasProfesionales as $familiaProfesional) {
             FamiliaProfesional::create($familiaProfesional);
         }

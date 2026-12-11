@@ -32,6 +32,7 @@ class EvidenciaSeeder extends Seeder
     ];
     public function run(): void
     {
+        Evidencia::truncate();
         foreach ($this->evidencias as $evidencia) {
             Evidencia::create($evidencia);
         }   

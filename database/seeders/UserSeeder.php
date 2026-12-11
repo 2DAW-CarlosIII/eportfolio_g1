@@ -12,6 +12,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        User::truncate();
         User::factory()->create([
             'name' => 'Ana López',
             'email' => 'ana.lopez@eportfolio.test',

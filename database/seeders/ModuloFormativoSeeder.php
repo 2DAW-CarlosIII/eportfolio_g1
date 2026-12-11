@@ -787,6 +787,7 @@ class ModuloFormativoSeeder extends Seeder
     );
     public function run(): void
     {
+        ModuloFormativo::truncate();
         foreach ($this->modulosFormativos as $moduloFormativo) {
             $moduloFormativo['ciclo_formativo_id'] = CicloFormativo::where('codigo', $moduloFormativo['codigo_ciclo'])->first()->id;
             unset($moduloFormativo['codigo_ciclo']);

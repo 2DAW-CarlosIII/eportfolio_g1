@@ -1516,6 +1516,7 @@ class CicloFormativoSeeder extends Seeder
     );
     public function run(): void
     {
+        CicloFormativo::truncate();
         $familias = FamiliaProfesional::pluck('id', 'codigo');
         foreach($this->ciclosFormativos as $cicloFormativo){
             $cicloFormativo['familia_profesional_id'] = $familias[$cicloFormativo['codigo_familia']];
