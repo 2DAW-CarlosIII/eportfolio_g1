@@ -8,18 +8,14 @@ use App\Models\User;
 
 class UserSeeder extends Seeder
 {
-    private array $users = [
-        [
-            'name' => 'Ana López',
-            'email' => 'ana.lopez@marcapersonalfp.test',
-            'password' => 'ana-secreta',
-        ],
-       
-    ];
     public function run(): void
     {
-        foreach ($this->users as $user) {
-            User::create($user);
-        }
+        User::factory()->create([
+            'name' => 'Ana López',
+            'email' => 'ana.lopez@eportfolio.test',
+            'password' => 'ana-secreta',
+        ]);
+
+        User::factory(3)->create();
     }
 }

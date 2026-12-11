@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Evidencia;
+use App\Enums\EstadoValidado;
 
 class EvidenciaSeeder extends Seeder
 {
