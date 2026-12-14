@@ -1,19 +1,20 @@
-@props(['ciclo', 'id'])
+@props(['ciclo', 'id', 'familia' => null])
 
 <li class="rounded-lg bg-white p-4 shadow">
         <h2 class="text-lg font-semibold">
-            {{ $ciclo['nombre'] }}
+            {{ $ciclo->nombre }}
         </h2>
 
         <p class="text-sm text-gray-500">
-            {{ $ciclo['codigo'] }}
+            {{ $ciclo->codigo }}
         </p>
 
         @if (!request()->routeIs('ciclos-formativos.index'))
-        <p class="text-sm text-gray-500">Grado: {{ $ciclo['grado'] }}</p>          
-        <p class="text-sm text-gray-500">Codigo familia: {{ $ciclo['codigo_familia'] }}</p>
-        <p class="text-sm text-gray-500">{{ $ciclo['descripcion'] }}</p>
+        <p class="text-sm text-gray-500">Grado: {{ $ciclo->grado }}</p>
+        <p class="text-sm text-gray-500">Codigo familia: {{ $familia?->codigo }}</p>
+        <p class="text-sm text-gray-500">{{ $ciclo->descripcion }}</p>
         @endif
+
 
     <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
         @if (!request()->routeIs('ciclos-formativos.show'))
@@ -30,6 +31,7 @@
                 </a>
             @endif
         @endauth
+
 
         @if (!request()->routeIs('ciclos-formativos.index'))
             <a href="{{ route('ciclos-formativos.index') }}"
