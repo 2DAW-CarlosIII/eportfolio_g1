@@ -1,6 +1,7 @@
 @props(['evidencias'])
 <x-layout :titulo="'Listado de evidencias'">
-    <div class="mb-4 flex justify-end">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <x-filtro-estado :total="$evidencias->count()" />
         @auth
             <a href="{{ route('evidencias.create') }}" class="rounded-md bg-blue-700 px-3 py-2 text-sm font-medium text-white hover:bg-blue-800">
                 Añadir evidencia
