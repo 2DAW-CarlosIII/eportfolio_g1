@@ -5,7 +5,7 @@ use App\Http\Requests\FamiliaProfesionalRequest;
 
 class FamiliaProfesionalController extends Controller
 {
-    private array $arrayFamiliaProfesional = array(
+    private array $familiasProfesionales = array(
         array(
             'codigo' => 'ADG',
             'nombre' => 'ADMINISTRACIÓN Y GESTIÓN',
@@ -142,7 +142,7 @@ class FamiliaProfesionalController extends Controller
      */
     public function index()
     {
-        return view('familias-profesionales.index', ['familiasProfesionales' => $this->arrayFamiliaProfesional]);
+        return view('familias-profesionales.index', ['familiasProfesionales' => $this->familiasProfesionales]);
     }
 
     /**
@@ -167,8 +167,8 @@ class FamiliaProfesionalController extends Controller
      */
     public function show(string $id)
     {
-        abort_unless(isset($this->arrayFamiliaProfesional[$id]), 404);
-        return view('familias-profesionales.show', ['id' => $id, 'familiaProfesional' => $this->arrayFamiliaProfesional[$id]]);
+        abort_unless(isset($this->familiasProfesionales[$id]), 404);
+        return view('familias-profesionales.show', ['id' => $id, 'familiaProfesional' => $this->familiasProfesionales[$id]]);
     }
 
     /**
@@ -176,8 +176,8 @@ class FamiliaProfesionalController extends Controller
      */
     public function edit(string $id)
     {
-        abort_unless(isset($this->arrayFamiliaProfesional[$id]), 404);
-        return view('familias-profesionales.edit', ['id' => $id, 'familiaProfesional' => $this->arrayFamiliaProfesional[$id]]);
+        abort_unless(isset($this->familiasProfesionales[$id]), 404);
+        return view('familias-profesionales.edit', ['id' => $id, 'familiaProfesional' => $this->familiasProfesionales[$id]]);
     }
 
     /**
@@ -185,9 +185,9 @@ class FamiliaProfesionalController extends Controller
      */
     public function update(FamiliaProfesionalRequest $request, string $id)
     {
-        abort_unless(isset($this->arrayFamiliaProfesional[$id]), 404);
-        $this->arrayFamiliaProfesional[$id] = $request->validated();
-        return redirect()->route('familias-profesionales.show', ['id' => $id])->with('mensaje', "Familia profesional «{$this->arrayFamiliaProfesional[$id]['nombre']}» actualizada.");
+        abort_unless(isset($this->familiasProfesionales[$id]), 404);
+        $this->familiasProfesionales[$id] = $request->validated();
+        return redirect()->route('familias-profesionales.show', ['id' => $id])->with('mensaje', "Familia profesional «{$this->familiasProfesionales[$id]['nombre']}» actualizada.");
     }
 
     /**
