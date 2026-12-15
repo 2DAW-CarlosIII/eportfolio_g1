@@ -3,7 +3,15 @@
         @isset($id) 
             {{ $id }}
         @else
-            propio 
+            Mi perfil 
         @endisset
     </p>
+    <p class="text-md text-black-500">
+        {{ $usuario->name }}
+    </p>
+    <ul>
+        @foreach($usuario->modulosMatriculados as $modulo)
+            <li>{{ $modulo->nombre }}</li>
+        @endforeach
+    </ul>
 </x-layout>
