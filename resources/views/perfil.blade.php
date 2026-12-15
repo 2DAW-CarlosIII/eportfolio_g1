@@ -6,6 +6,7 @@
             propio 
         @endisset
     </p>
+    @if ($usuario)
     <div class="mt-4">
         <p><strong>Nombre:</strong> {{ $usuario->name }}</p>
 
@@ -18,4 +19,10 @@
             @endforelse
         </ul>
     </div>
+    @else
+        <br>
+        <p>No has iniciado sesión.</p>
+        <br>
+        <a href="{{ route('login') }}" class="rounded-md bg-blue-700 px-3 py-2 text-sm font-medium text-white hover:bg-blue-800">Inicia sesión</a>
+    @endif
 </x-layout>

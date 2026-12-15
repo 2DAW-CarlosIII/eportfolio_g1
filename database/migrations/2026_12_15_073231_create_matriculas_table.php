@@ -9,16 +9,16 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('matriculas', function (Blueprint $table) {
-            $table->id();
-            $table->foreign('estudiante_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('modulo_formativo_id')->references('id')->on('modulos_formativos')->onDelete('cascade');
-            $table->timestamps();
-            $table->unique(['estudiante_id', 'modulo_formativo_id']);
-        });
-    }
+            public function up(): void
+            {
+                Schema::create('matriculas', function (Blueprint $table) {
+                    $table->id();
+                    $table->foreignId('estudiante_id')->constrained('users')->onDelete('cascade');
+                    $table->foreignId('modulo_formativo_id')->constrained('modulos_formativos')->onDelete('cascade');
+                    $table->timestamps();
+                    $table->unique(['estudiante_id', 'modulo_formativo_id']);
+                });
+            }
 
     /**
      * Reverse the migrations.

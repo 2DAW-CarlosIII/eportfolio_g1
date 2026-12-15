@@ -13,7 +13,7 @@ class PerfilController extends Controller
             $usuario = User::with(['modulosMatriculados'])->findOrFail($id);
         } else {
             $usuario = auth()->user();
-            $usuario->load(['modulosMatriculados']);
+            $usuario?->load(['modulosMatriculados']);
         }
     
         return view('perfil', ['id' => $id, 'usuario' => $usuario]);
