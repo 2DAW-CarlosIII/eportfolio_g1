@@ -9,11 +9,15 @@ class PerfilController extends Controller
 {
     public function __invoke(Request $request, $id = null)
     {
-    if ($id) {
-    $usuario = User::with('modulosMatriculados')->findOrFail($id);
-    } else {
-    $usuario = User::with('modulosMatriculados')->firstOrFail();
-    }
+        if ($id) {
+            $usuario = User::with('modulosMatriculados')->findOrFail($id);
+        } else {
+            if (!auth()->check()) {
+                return redirect()->route('login');
+            }
+
+            $usuario = auth()->user()->load('modulosMatriculados');
+        }
 
         return view('perfil', [
             'id' => $id,
