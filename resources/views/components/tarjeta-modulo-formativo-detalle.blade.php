@@ -1,4 +1,4 @@
-@props(['moduloFormativo', 'id', 'codigoCiclo'])
+@props(['moduloFormativo', 'id'])
 
 <li class="rounded-lg bg-white p-4 shadow">
     <h2 class="text-lg font-semibold">
@@ -8,7 +8,9 @@
     </h2>
 
     <p class="text-sm text-gray-500">Código: {{ $moduloFormativo->codigo }}</p>
-    <p class="text-sm text-gray-500">Código Ciclo Formativo: {{ $codigoCiclo }}</p>
+    <p class="text-sm text-gray-500">Código Ciclo Formativo: {{ $moduloFormativo->ciclo->codigo }}</p>
+    <p class="text-sm text-gray-500">Nombre Ciclo Formativo: {{ $moduloFormativo->ciclo->nombre }}</p>
+    <p class="text-sm text-gray-500">Docente: {{ $moduloFormativo->docente?->name ?? 'Sin docente asignado' }}</p>
     <p class="text-sm text-gray-500">Horas Totales: {{ $moduloFormativo->horas_totales }}</p>
     <p class="text-sm text-gray-500">Curso Escolar: {{ $moduloFormativo->curso_escolar }}</p>
     <p class="text-sm text-gray-500">Centro: {{ $moduloFormativo->centro }}</p>
