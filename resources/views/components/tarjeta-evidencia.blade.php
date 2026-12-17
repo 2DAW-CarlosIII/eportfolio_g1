@@ -20,7 +20,7 @@
         </a>
         @auth
         @if (!request()->routeIs('evidencias.edit'))
-            <a href="{{ route('evidencias.edit', $id) }}" class="rounded-md bg-yellow-700 px-3 py-2 text-sm font-medium text-white hover:bg-yellow-800">
+            <a href="{{ route('evidencias.edit', $evidencias[$id]->id) }}" class="rounded-md bg-yellow-700 px-3 py-2 text-sm font-medium text-white hover:bg-yellow-800">
             Editar
             </a>
         @endif
