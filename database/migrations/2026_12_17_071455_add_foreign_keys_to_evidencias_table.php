@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::table('evidencias', function (Blueprint $table) {
             $table->foreign('estudiante_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('tarea_id')->references('id')->on('tareas')->onDelete('cascade');
-
+            $table->enum('estado_validacion', ['validada', 'pendiente', 'rechazada', 'asignada'])->change();
         });
     }
 
@@ -24,8 +24,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('evidencias', function (Blueprint $table) {
-            $table->dropForeign('estudiante_id');
-            $table->dropForeign('tarea_id');
+            $table->dropForeign(['estudiante_id']);
+            $table->dropForeign(['tarea_id']);
         });
     }
 };
