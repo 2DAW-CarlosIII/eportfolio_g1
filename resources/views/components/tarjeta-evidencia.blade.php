@@ -1,6 +1,7 @@
 @props(['evidencias', 'id'])
 <li class="rounded-lg bg-white p-4 shadow">
     <h2 class="text-lg font-semibold">{{ $evidencias[$id]['descripcion'] }}</h2>
+    <p>{{ $evidencias[$id]->estudiante?->name ?? 'Sin usuario' }}</p>
 
     @if (!request()->routeIs('evidencias.index'))
         <p class="text-sm text-gray-500">{{ $evidencias[$id]['estado_validacion'] }}</p>
@@ -14,7 +15,7 @@
     ])>{{ $evidencias[$id]['estado_validacion'] }}</p>
     <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
       
-        <a href="{{ route('evidencias.show', $id) }}" class="rounded-md bg-blue-700 px-3 py-2 text-sm font-medium text-white hover:bg-blue-800">
+        <a href="{{ route('evidencias.show', $evidencias[$id]->id) }}" class="rounded-md bg-blue-700 px-3 py-2 text-sm font-medium text-white hover:bg-blue-800">
         Más información
         </a>
         @auth
