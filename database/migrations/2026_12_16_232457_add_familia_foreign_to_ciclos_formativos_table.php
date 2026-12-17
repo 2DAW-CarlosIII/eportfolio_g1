@@ -16,6 +16,7 @@ return new class extends Migration
                 ->references('id')
                 ->on('familias_profesionales')
                 ->cascadeOnDelete();
+            $table->enum('grado', ['basico', 'medio', 'superior'])->change();
         });
     }
 
