@@ -1,18 +1,13 @@
-<x-layout :titulo='"Familia profesional {$familiaProfesional->id}"'>
-    @isset($familiaProfesional)
+<x-layout :titulo='"Familia profesional {$familiaProfesional->nombre}"'>
     <ul>
-        <x-tarjetaShow-familiasProfesionales :familiaProfesional="$familiaProfesional"  />
+        <x-tarjetaShow-familiasProfesionales :familiaProfesional="$familiaProfesional" />
     </ul>
-    <h2>Ciclos</h2>
-    <ul>
+    <h2 class="mt-8 mb-4 text-lg font-semibold">Ciclos</h2>
+    <ul class="grid grid-cols-1 gap-2">
         @forelse ($familiaProfesional->ciclos as $ciclo)
-            <li>{{ $ciclo->codigo }} - {{ $ciclo->nombre }}</li>
+            <li class="rounded-lg bg-white p-3 shadow text-sm">{{ $ciclo->codigo }} - {{ $ciclo->nombre }}</li>
         @empty
-            <li>Esta familia no tiene ciclos.</li>
+            <li class="text-gray-500">Esta familia no tiene ciclos.</li>
         @endforelse
     </ul>
-    @else
-        <p class="text-red-700">No se encontró la familia profesional con ID {{ $familiaProfesional->id }}.</p>
-    @endisset
-
 </x-layout>

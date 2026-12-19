@@ -43,7 +43,7 @@ class FamiliaProfesionalController extends Controller
      */
     public function show(string $id)
     {
-        $familiaProfesional = FamiliaProfesional::findOrFail($id);
+        $familiaProfesional = FamiliaProfesional::with('ciclos')->findOrFail($id);
         return view('familias-profesionales.show', ['familiaProfesional' => $familiaProfesional]);
     }
 
