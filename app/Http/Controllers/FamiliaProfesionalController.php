@@ -13,7 +13,11 @@ class FamiliaProfesionalController extends Controller
     {
         $query = $request->query('buscar');
         if ($query) {
-            $familiasProfesionales = FamiliaProfesional::withCount('ciclos')->where('nombre', 'like', "%{$query}%")->orderBy('nombre')->get();
+            $familiasProfesionales = FamiliaProfesional::withCount('ciclos')
+                ->where('nombre', 'like', "%{$query}%")
+                ->orWhere('codigo', 'like', "%{$query}%")
+                ->orderBy('nombre')
+                ->get();
         } else {
             $familiasProfesionales = FamiliaProfesional::withCount('ciclos')->orderBy('nombre')->get();
         }
