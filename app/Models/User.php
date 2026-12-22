@@ -11,15 +11,21 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use App\Models\ModuloFormativo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
                 
-        public function modulosMatriculados(): BelongsToMany
+    public function modulosMatriculados(): BelongsToMany
     {
         return $this->belongsToMany(ModuloFormativo::class, 'matriculas', 'estudiante_id', 'modulo_formativo_id')->withTimestamps();
+    }
+
+    public function evidencias(): HasMany
+    {
+        return $this->hasMany(Evidencia::class, 'estudiante_id');
     }
 
     use HasFactory, Notifiable;
