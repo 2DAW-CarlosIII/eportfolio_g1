@@ -5,7 +5,7 @@
 
         <div>
             <label for="codigo_familia" class="block text-sm font-medium text-gray-700">Familia profesional</label>
-            <input type="text" name="codigo_familia" id="codigo_familia" value="{{ old('codigo_familia', $familia?->codigo) }}"
+            <input type="text" name="codigo_familia" id="codigo_familia" value="{{ old('codigo_familia', $ciclo->familia?->codigo) }}"
                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
             @error('codigo_familia')
                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

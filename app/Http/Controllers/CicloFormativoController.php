@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CicloFormativoRequest;
 use App\Models\CicloFormativo;
-use App\Models\FamiliaProfesional;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -16,9 +15,9 @@ class CicloFormativoController extends Controller
         $grado = $request->query('grado');
 
         if ($grado) {
-            $ciclosFormativos = CicloFormativo::where('grado', $grado)->get();
+            $ciclosFormativos = CicloFormativo::with('familia')->where('grado', $grado)->get();
         } else {
-            $ciclosFormativos = CicloFormativo::all();
+            $ciclosFormativos = CicloFormativo::with('familia')->get();
         }
 
         return view('ciclos-formativos.index', [
@@ -29,12 +28,10 @@ class CicloFormativoController extends Controller
 
     public function show(int $id): View
     {
-        $ciclo = CicloFormativo::findOrFail($id);
-        $familia = FamiliaProfesional::find($ciclo->familia_profesional_id);
+        $ciclo = CicloFormativo::with(['familia', 'modulos'])->findOrFail($id);
 
         return view('ciclos-formativos.show', [
             'ciclo' => $ciclo,
-            'familia' => $familia,
             'id' => $id,
         ]);
     }
@@ -46,12 +43,10 @@ class CicloFormativoController extends Controller
 
     public function edit(int $id): View
     {
-        $ciclo = CicloFormativo::findOrFail($id);
-        $familia = FamiliaProfesional::find($ciclo->familia_profesional_id);
+        $ciclo = CicloFormativo::with('familia')->findOrFail($id);
 
         return view('ciclos-formativos.edit', [
             'ciclo' => $ciclo,
-            'familia' => $familia,
             'id' => $id,
         ]);
     }
