@@ -13,9 +13,13 @@ class FamiliaProfesionalController extends Controller
     {
         $query = $request->query('buscar');
         if ($query) {
-            $familiasProfesionales = FamiliaProfesional::where('nombre', 'like', "%{$query}%")->orderBy('nombre')->get();
+            $familiasProfesionales = FamiliaProfesional::withCount('ciclos')
+                ->where('nombre', 'like', "%{$query}%")
+                ->orWhere('codigo', 'like', "%{$query}%")
+                ->orderBy('nombre')
+                ->get();
         } else {
-            $familiasProfesionales = FamiliaProfesional::orderBy('nombre')->get();
+            $familiasProfesionales = FamiliaProfesional::withCount('ciclos')->orderBy('nombre')->get();
         }
         return view('familias-profesionales.index', ['familiasProfesionales' => $familiasProfesionales]);
     }
@@ -43,7 +47,7 @@ class FamiliaProfesionalController extends Controller
      */
     public function show(string $id)
     {
-        $familiaProfesional = FamiliaProfesional::findOrFail($id);
+        $familiaProfesional = FamiliaProfesional::with('ciclos')->findOrFail($id);
         return view('familias-profesionales.show', ['familiaProfesional' => $familiaProfesional]);
     }
 

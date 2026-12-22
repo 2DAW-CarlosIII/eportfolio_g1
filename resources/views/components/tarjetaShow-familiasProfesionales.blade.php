@@ -16,7 +16,7 @@
             @endif
         @endauth
         @if (!request()->routeIs('familias-profesionales.index'))
-            <a href="{{ route('familias-profesionales.index', $familiaProfesional->id) }}" class="rounded-md bg-gray-700 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800">
+            <a href="{{ route('familias-profesionales.index') }}" class="rounded-md bg-gray-700 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800">
                 Volver al listado
             </a>
         @endif

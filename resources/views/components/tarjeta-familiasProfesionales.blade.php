@@ -4,6 +4,7 @@
     <p class="text-sm text-gray-500">
         {{ $familiaProfesional->codigo }}
     </p>
+    <p class="text-sm text-gray-500">Ciclos: {{ $familiaProfesional->ciclos_count }}</p>
     @if (!request()->routeIs('familias-profesionales.index'))
         <p class="text-sm text-gray-500">{{ $familiaProfesional->descripcion }}</p>
     @endif
