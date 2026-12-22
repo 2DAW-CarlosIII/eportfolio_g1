@@ -7,7 +7,7 @@
         @method('PUT')
         <div>
             <label for="codigo_ciclo">Ciclo formativo</label>
-            <input type="text" name="codigo_ciclo" id="codigo_ciclo" value="{{ old('codigo_ciclo', $codigoCiclo) }}" class="w-full border rounded p-2">
+            <input type="text" name="codigo_ciclo" id="codigo_ciclo" value="{{ old('codigo_ciclo', $moduloFormativo->ciclo->codigo) }}" class="w-full border rounded p-2">
             @error('codigo_ciclo')
                 <p class="text-red-600">{{ $message }}</p>
             @enderror

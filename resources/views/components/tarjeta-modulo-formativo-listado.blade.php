@@ -2,7 +2,7 @@
 
     <li class="rounded-lg bg-white p-4 shadow">
             <h2 class="text-lg font-semibold">{{ $moduloFormativo['nombre'] }}</h2>
-            <p class="text-sm text-gray-500">{{ $moduloFormativo['codigo_ciclo'] }}</p>
+            <p class="text-sm text-gray-500">{{ $moduloFormativo->ciclo->codigo }}</p>
             <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
             @if (!request()->routeIs('modulos-formativos.show'))
                 <a href="{{ route('modulos-formativos.show', $id) }}" class="rounded-md bg-blue-700 px-3 py-2 text-sm font-medium text-white hover:bg-blue-800">

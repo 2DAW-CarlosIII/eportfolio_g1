@@ -1,7 +1,7 @@
 @props(['evidencia', 'id'])
 <li class="rounded-lg bg-white p-4 shadow">
-    <h2 class="text-sm text-gray-500">Estudiante: {{ $evidencia['estudiante_id'] }}</h2>
-    <h2 class="text-sm text-gray-500">Tarea: {{ $evidencia['tarea_id'] }}</h2>
+    <h2 class="text-sm text-gray-500">Estudiante: {{ $evidencia->estudiante->name ?? 'Sin usuario' }}</h2>
+    <h2 class="text-sm text-gray-500">Tarea: {{ $evidencia->tarea->observaciones ?? 'Sin tarea' }}</h2>
     <p class="text-sm text-gray-500">{{ $evidencia['descripcion'] }}</p>
 
     <p @class([
